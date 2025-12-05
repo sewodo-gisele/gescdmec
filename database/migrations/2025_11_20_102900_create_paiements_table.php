@@ -11,12 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('paiement', function (Blueprint $table) {
+        Schema::create('paiements', function (Blueprint $table) {
             $table->id();
-            $table->string('nom_sur_la_carte');
-            $table->string('expiration');
-            $table->string('CVV');
+            $table->unsignedBigInteger('etudiant_id');
+            $table->string('methode');
+            $table->decimal('montant', 10, 2);
+            $table->string('reference')->unique();
+            $table->timestamp('date_paiement')->nullable();
             $table->timestamps();
+            $table->foreign('etudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
         });
     }
 
@@ -25,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('paiement');
+        Schema::dropIfExists('paiements');
     }
 };

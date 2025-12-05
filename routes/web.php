@@ -30,11 +30,7 @@ Route::get('/tableau_de_bord', [Tableau_de_bordController::class, 'index'])->nam
 Route::get('/inscription', [InscriptionController::class, 'index'])->name('components.inscription');
 Route::post('/inscription/store', [InscriptionController::class,'store'])->name('inscription.store');
 
-// Route::get('/etudiants', [EtudiantController::class, 'index'])->name('components.etudiants');
-
 Route::get('/paiement', [PaiementController::class, 'index'])->name('components.paiement');
-
-Route::get('/recu', [RecuController::class, 'index'])->name('components.recu');
 
 Route::get('/besions', [BesionsController::class, 'index'])->name('components.besions');
 
@@ -42,8 +38,6 @@ Route::get('/cours', [CoursController::class, 'index'])->name('components.cours'
 
 Route::get('/connexion', [ConnexionController::class, 'index'])->name('components.connexion');
 Route::post('/connexion', [ConnexionController::class, 'store'])->name('connexion.store');
-
-// Route::get('/show', [ShowController::class, 'index'])->name('etudiant.show');
 
     Route::prefix('etudiant')->group(function () {
     Route::get('/', [EtudiantController::class, 'index'])->name('etudiant.index');
@@ -53,6 +47,15 @@ Route::post('/connexion', [ConnexionController::class, 'store'])->name('connexio
     Route::put('/update/{id}', [EtudiantController::class, 'update'])->name('etudiant.update');
     Route::delete('/destroy/{id}', [EtudiantController::class, 'destroy'])->name('etudiant.destroy');
     Route::get('/show/{id}', [EtudiantController::class, 'show'])->name('etudiant.show');
+
+
+//     Route::get('/paiement', [PaiementController::class, 'index'])->name('paiement.index');
+Route::post('/paiement', [PaiementController::class, 'store'])->name('paiement.store');
+// Route::get('/paiement/{id}/edit', [PaiementController::class, 'edit'])->name('paiement.edit');
+// Route::post('/paiement/{id}/update', [PaiementController::class, 'update'])->name('paiement.update');
+Route::delete('/paiement/{id}', [PaiementController::class, 'destroy'])->name('paiement.delete');
+// Route::get('/paiement/{id}/recu', [PaiementController::class, 'recu'])->name('paiement.recu');
+
 
 });
 
